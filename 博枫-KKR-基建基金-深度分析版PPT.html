@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>博枫 & KKR 基建基金 深度分析版PPT</title>
+
+<style>
+/* ======== 🎨 金融科技风格 CSS ======== */
+@import url('https://fonts.googleapis.com/css2?family=Titillium+Web:wght@300;400;600&display=swap');
+
+body {
+  font-family: 'Titillium Web', 'Microsoft YaHei', sans-serif;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 20% 20%, #0d1b2a, #030712 80%);
+  color: #e6edf5;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+  overscroll-behavior: none;
+}
+
+/* ===== 幻灯片基础动画 ===== */
+.slide {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: left;
+  height: 100vh;
+  width: 100%;
+  padding: 80px;
+  box-sizing: border-box;
+  transition: all 1s ease;
+  position: relative;
+  overflow: hidden; /* 默认隐藏滚动 */
+}
+.slide.active {
+  display: flex;
+  animation: fadeIn 1.2s ease;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+/* ===== 标题层次 ===== */
+h1 {
+  font-size: 3.2em;
+  margin-bottom: 0.3em;
+  background: linear-gradient(90deg, #00b7ff, #7bffff, #00b7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: gradientFlow 3s ease infinite;
+  position: relative;
+  letter-spacing: -0.5px;
+}
+@keyframes gradientFlow {
+  0% { background-position: 0% center; }
+  50% { background-position: 100% center; }
+  100% { background-position: 0% center; }
+}
+
+h2 {
+  font-size: 2em;
+  color: #40c9ff;
+  border-left: 4px solid #0abfff;
+  padding-left: 10px;
+  margin-bottom: 10px;
+}
+
+/* ===== 列表项美化 ===== */
+ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 20px 0;
+}
+ul li {
+  position: relative;
+  padding-left: 32px;
+  margin: 18px 0;
+  line-height: 1.8;
+  font-size: 1.1em;
+  transition: all 0.3s ease;
+}
+ul li::before {
+  content: "▸";
+  position: absolute;
+  left: 0;
+  color: #00b7ff;
+  font-size: 1.4em;
+  transition: all 0.3s ease;
+}
+ul li:hover {
+  transform: translateX(8px);
+  color: #fff;
+}
+ul li:hover::before {
+  color: #7bffff;
+  transform: scale(1.3);
+}
+strong { color: #00eaff; }
+
+/* ===== 数据卡片样式 ===== */
+.data-card {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(0,183,255,0.15), rgba(0,255,255,0.08));
+  border: 1px solid rgba(0,191,255,0.3);
+  border-radius: 12px;
+  padding: 20px 30px;
+  margin: 15px 10px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.4s ease;
+}
+.data-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0,191,255,0.25);
+  border-color: rgba(0,255,255,0.6);
+}
+.data-card .number {
+  font-size: 2.8em;
+  font-weight: 600;
+  background: linear-gradient(90deg, #00b7ff, #7bffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+}
+.data-card .label {
+  font-size: 0.9em;
+  color: #7bdfff;
+  margin-top: 8px;
+}
+
+/* ===== 表格美化 - 玻璃拟态 ===== */
+table {
+  margin-top: 25px;
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 90%;
+  color: #d8ebff;
+  border-radius: 12px;
+  overflow: hidden;
+  backdrop-filter: blur(10px);
+  background: rgba(0, 20, 40, 0.3);
+  border: 1px solid rgba(0,191,255,0.2);
+}
+th {
+  background: linear-gradient(90deg, #00b7ff, #0090c7);
+  color: #fff;
+  padding: 14px;
+  font-weight: 600;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  transition: background 0.3s ease;
+}
+tr:hover td {
+  background: rgba(0,183,255,0.08);
+}
+tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== 引用块美化 - 增强呼吸光效 ===== */
+blockquote {
+  position: relative;
+  border-left: 4px solid #00b7ff;
+  padding: 20px 25px;
+  margin: 30px 0;
+  font-style: italic;
+  color: #a9dfff;
+  background: rgba(0,183,255,0.05);
+  border-radius: 0 8px 8px 0;
+  overflow: hidden;
+}
+blockquote::before {
+  content: """;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-size: 4em;
+  color: rgba(0,191,255,0.15);
+  font-family: Georgia, serif;
+  line-height: 1;
+}
+blockquote::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: linear-gradient(180deg, #00b7ff, #7bffff);
+  animation: borderGlow 2s ease infinite;
+}
+@keyframes borderGlow {
+  0%, 100% { 
+    opacity: 0.8; 
+    box-shadow: 0 0 5px #00b7ff;
+  }
+  50% { 
+    opacity: 1; 
+    box-shadow: 0 0 15px #7bffff, 0 0 25px #00b7ff;
+  }
+}
+
+/* ===== 背景光晕 ===== */
+.slide::before {
+  content: "";
+  position: absolute;
+  width: 60%;
+  height: 60%;
+  top: 20%;
+  left: 20%;
+  background: radial-gradient(circle, rgba(0,183,255,0.15), transparent 70%);
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* ===== 页脚提示 ===== */
+.footer {
+  position: absolute;
+  bottom: 25px;
+  right: 40px;
+  color: #7bdfff;
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* ===== 粒子背景效果 - 增强版 ===== */
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: rgba(0,191,255,0.8);
+  border-radius: 50%;
+  animation: float 6s ease-in-out infinite;
+  box-shadow: 0 0 5px rgba(0,191,255,0.8);
+}
+@keyframes float {
+  0%, 100% { 
+    transform: translateY(100vh) rotate(0deg); 
+    opacity: 0; 
+  }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { 
+    transform: translateY(-100vh) rotate(360deg); 
+    opacity: 0; 
+  }
+}
+
+/* ===== 页码缩略导航条 ===== */
+#thumbnailNav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 15, 30, 0.85);
+  border-top: 1px solid rgba(0,255,255,0.1);
+  padding: 10px 0;
+  backdrop-filter: blur(10px);
+  z-index: 99;
+  box-sizing: border-box;
+  flex-wrap: nowrap;
+  overflow: visible;
+  pointer-events: auto;
+}
+
+/* ===== 可水平滑动容器 ===== */
+#thumbContainer {
+  display: flex;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+  gap: 10px;
+  padding: 8px 14px;
+  flex: 1;
+  scroll-snap-type: x proximity;
+  touch-action: pan-x;
+  pointer-events: auto;
+  perspective: 800px;
+  overscroll-behavior-x: contain;
+  max-width: 100%;
+  min-width: 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+#thumbContainer::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== 缩略按钮样式 ===== */
+.thumb {
+  flex: 0 0 auto;
+  color: #aee8ff;
+  font-size: 15px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  border: 1px solid rgba(124,200,255,0.25);
+  transform-style: preserve-3d;
+  transition: transform 0.25s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+.thumb:hover {
+  transform: translateY(-2px);
+  background: rgba(0,191,255,0.25);
+}
+.thumb.active {
+  background: linear-gradient(90deg, #00b7ff, #4fdfff);
+  color: #fff;
+  font-weight: 600;
+  border-color: rgba(255,255,255,0.4);
+  transform: translateY(-1px) scale(1.05);
+  box-shadow: 0 0 12px rgba(0,191,255,0.7);
+  animation: activeGlow 2s ease-in-out infinite alternate;
+}
+@keyframes activeGlow {
+  from { box-shadow: 0 0 8px rgba(0,191,255,0.5), 0 0 16px rgba(0,191,255,0.4);}
+  to   { box-shadow: 0 0 20px rgba(0,255,255,0.8), 0 0 35px rgba(0,255,255,0.6);}
+}
+
+/* ===== 页码显示 + 左右按钮 ===== */
+#navControls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 0 10px;
+  pointer-events: auto;
+  flex-shrink: 0;
+}
+.navArrow {
+  font-size: 22px;
+  cursor: pointer;
+  color: #7bdfff;
+  transition: .3s;
+  user-select: none;
+  pointer-events: auto;
+}
+.navArrow:hover {
+  color: #fff;
+  transform: scale(1.2);
+}
+#pageIndicator {
+  font-size: 0.9em;
+  color: #9fe1ff;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* ===== 移动端优化 - 关键修复 ===== */
+@media (max-width: 768px) {
+  .thumb {
+    padding: 12px 22px;
+    font-size: 16px;
+  }
+  #thumbnailNav {
+    flex-direction: column;
+    padding-bottom: 10px;
+    touch-action: pan-y;
+  }
+  #navControls { 
+    margin-bottom: 6px; 
+    pointer-events: auto;
+  }
+  #thumbContainer {
+    padding: 12px 14px;
+    min-height: 60px;
+    align-items: center;
+  }
+  .slide {
+    padding: 60px 30px;
+    /* 关键修复：允许内容滚动 */
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  h1 {
+    font-size: 2.5em;
+  }
+  h2 {
+    font-size: 1.8em;
+  }
+  .data-card {
+    padding: 15px 20px;
+    margin: 10px 5px;
+  }
+  .data-card .number {
+    font-size: 2.2em;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 页1：封面 -->
+<div class="slide active">
+  <div class="particles" id="particles"></div>
+  <h1>全球核心私募基建资产配置策略</h1>
+  <h2>博枫 & KKR 基建基金</h2>
+  <p><strong>主题：</strong>稳健现金流 · 抗周期配置 · 全球龙头资产管理人</p>
+  <p><strong>讲述人：</strong>______ ｜ <strong>时间：</strong>2025年12月</p>
+  <div class="footer">点击或按 → 开始演示</div>
+</div>
+
+<!-- 页2：宏观背景 -->
+<div class="slide">
+  <h2>宏观背景：去全球化与降息周期</h2>
+  <ul>
+    <li>美国保护主义抬头，全球产业链加速本地化</li>
+    <li>美联储开启降息通道，资金成本下降</li>
+    <li>通胀仍高位运行，实际收益受制传统资产</li>
+    <li><strong>基建成为穿越周期的“稳收益资产池”</strong></li>
+  </ul>
+  <blockquote>宏观变量复杂，唯有稳定现金流资产具备长期价值。</blockquote>
+</div>
+
+<!-- 页3：投资主线 -->
+<div class="slide">
+  <h2>为什么选择私募基建？</h2>
+  <div class="data-card">
+    <span class="number">4-6%</span>
+    <span class="label">年化派息率</span>
+  </div>
+  <div class="data-card">
+    <span class="number">9.6%</span>
+    <span class="label">近15年平均回报</span>
+  </div>
+  <ul>
+    <li>刚需服务：能源、交通、数据、公共事业</li>
+    <li>高壁垒行业：政策监管、资本门槛、专业化强</li>
+    <li>现金流清晰：与通胀挂钩的长期合同收入</li>
+    <li>估值稳定：基于长期贴现，不受短期利率扰动</li>
+  </ul>
+  <blockquote>基建是少数能“锁定真实收益率”的实物资产之一。</blockquote>
+</div>
+
+<!-- 页4：降息环境逻辑 -->
+<div class="slide">
+  <h2>降息环境下的估值弹性</h2>
+  <ul>
+    <li>短期利率下降，对长期估值略有正面支撑</li>
+    <li>融资成本下降 → 新项目投资与并购更活跃</li>
+    <li>现金流贴现模型稳定 → 基建估值波动小于股债</li>
+  </ul>
+</div>
+
+<!-- 页5：配置价值① -->
+<div class="slide">
+  <h2>配置价值①：长期稳健收益</h2>
+  <div class="data-card">
+    <span class="number">4-6%</span>
+    <span class="label">年化派息率</span>
+  </div>
+  <div class="data-card">
+    <span class="number">9.6%</span>
+    <span class="label">近15年平均回报</span>
+  </div>
+  <ul>
+    <li>派息稳定：年化4%–6%，穿越经济周期</li>
+    <li>平均回报：近15年9.6%，仅两年微负（约-2%）</li>
+    <li>波动率显著低于股票、私募股权</li>
+  </ul>
+  <blockquote>“像债券一样稳定现金流，像股权一样享受增值潜力。”</blockquote>
+</div>
+
+<!-- 页6：配置价值② -->
+<div class="slide">
+  <h2>配置价值②：低相关性 — 组合风险缓冲器</h2>
+  <table>
+    <tr><th>比较维度</th><th>相关性</th></tr>
+    <tr><td>与全球债券</td><td>-0.1（反向）</td></tr>
+    <tr><td>与全球股票</td><td>0.1（弱正相关）</td></tr>
+    <tr><td>与PE/VC</td><td>≈0（独立收益源）</td></tr>
+  </table>
+  <p>→ 能有效降低组合波动水平，优化夏普比率。</p>
+</div>
+
+<!-- 页7：资产现金流结构 -->
+<div class="slide">
+  <h2>基建资产：真实现金流的底层逻辑</h2>
+  <ul>
+    <li>主要来源：长期租约 / 购电协议（PPA） / 政府监管收入</li>
+    <li>交易量风险极低，现金流稳定可预测</li>
+    <li>90% 资产收益与通胀挂钩，抵御购买力风险</li>
+  </ul>
+</div>
+
+<!-- 页8：博枫概览 -->
+<div class="slide">
+  <h2>管理人Ⅰ：博枫 Brookfield</h2>
+  <div class="data-card">
+    <span class="number">$2940亿</span>
+    <span class="label">基建AUM全球第1</span>
+  </div>
+  <div class="data-card">
+    <span class="number">+6.3%</span>
+    <span class="label">2024年回报</span>
+  </div>
+  <ul>
+    <li>成立于1899年，AUM约1万亿美元</li>
+    <li>基建AUM达2,940亿美元（全球第1）</li>
+    <li>遍布30+国家地区，7.3万名运营员工</li>
+    <li>核心策略：稳健现金流、长期合同、抗通胀收入</li>
+    <li>BII基金规模25亿美元，2024年收益+6.3%</li>
+  </ul>
+</div>
+
+<!-- 页9：KKR概览 -->
+<div class="slide">
+  <h2>管理人Ⅱ：KKR</h2>
+  <div class="data-card">
+    <span class="number">14%+</span>
+    <span class="label">历史IRR</span>
+  </div>
+  <div class="data-card">
+    <span class="number">+12.65%</span>
+    <span class="label">2024年回报</span>
+  </div>
+  <ul>
+    <li>成立1976年，AUM约6,000亿美元</li>
+    <li>基建AUM约650亿美元，全球排名前五</li>
+    <li>“Core+”策略：强化稳健基础上叠加成长</li>
+    <li>历史IRR约14%+，2024年回报+12.65%</li>
+    <li>擅长通过并购、分拆与再融资提升资产价值</li>
+  </ul>
+</div>
+
+<!-- 页10：基金核心对比 -->
+<div class="slide">
+  <h2>双基金核心对比</h2>
+  <table>
+    <tr><th>维度</th><th>博枫BII</th><th>KKR KIF</th></tr>
+    <tr><td>投资策略</td><td>核心型（收租式）</td><td>核心+（成长+并购）</td></tr>
+    <tr><td>行业分布</td><td>能源、公用事业、数据</td><td>数字基建、能源转型</td></tr>
+    <tr><td>地域覆盖</td><td>北美60%、欧洲20%</td><td>北美63%、欧洲31%</td></tr>
+    <tr><td>2024回报</td><td>+6.3%</td><td>+12.65%</td></tr>
+    <tr><td>赎回机制</td><td>季度赎回，满1年免手续费</td><td>季度赎回，满2年免手续费</td></tr>
+  </table>
+</div>
+
+<!-- 页11：风险与稳定性 -->
+<div class="slide">
+  <h2>风险与波动控制</h2>
+  <div class="data-card">
+    <span class="number">1/4</span>
+    <span class="label">波动率/股票</span>
+  </div>
+  <ul>
+    <li>波动率仅为股票的1/4</li>
+    <li>高进入门槛 + 专业管理 → 资产壁垒强</li>
+    <li>季度赎回 → 流动性有限，但回报稳定</li>
+  </ul>
+  <blockquote>“牺牲少量流动性，换取长期确定性。”</blockquote>
+</div>
+
+<!-- 页12：投资案例 -->
+<div class="slide">
+  <h2>典型投资案例</h2>
+  <ul>
+    <li><strong>博枫BII：</strong>Westinghouse（新能源发电）、DFMG（数据通信）</li>
+    <li><strong>KKR KIF：</strong>FiberCop（意大利光纤）、Refresco（工业设施）</li>
+  </ul>
+  <p>→ 底层项目均具备持续现金流、长期合同、稳定供给。</p>
+</div>
+
+<!-- 页13：客户适配 -->
+<div class="slide">
+  <h2>适配客户画像与配置建议</h2>
+  <table>
+    <tr><th>客户类型</th><th>配置逻辑</th><th>建议比例</th></tr>
+    <tr><td>稳健型</td><td>美元派息底仓</td><td>5–10%</td></tr>
+    <tr><td>家族信托</td><td>长期现金流配置、抗通胀保值</td><td>10–15%</td></tr>
+    <tr><td>专业投资人</td><td>分散非市场相关风险</td><td>≤10%</td></tr>
+  </table>
+</div>
+
+<!-- 页14：投资与赎回机制 -->
+<div class="slide">
+  <h2>投资与流动性安排</h2>
+  <ul>
+    <li><strong>认购：</strong>每月开放；起投15万美元，1万美元递增</li>
+    <li><strong>赎回：</strong>季度开放，提前预约（BII：T-34；KIF：T-14）</li>
+    <li><strong>费用：</strong>BII持有满1年免；KIF满2年免</li>
+    <li><strong>建议：</strong>适合3–5年中长期资金</li>
+  </ul>
+</div>
+
+<!-- 页15：全球组合定位 -->
+<div class="slide">
+  <h2>全球资产结构中的定位</h2>
+  <ul>
+    <li>上层：科技股、私募股权 → 增长引擎</li>
+    <li>中层：基建、私募信贷 → 稳健收益核心</li>
+    <li>底层：高流动现金与债券 → 安全垫</li>
+  </ul>
+  <p><strong>结论：</strong>基建是“稳中带息”的资产中枢。</p>
+</div>
+
+<!-- 页16：结论 -->
+<div class="slide">
+  <h2>总结与重点</h2>
+  <ul>
+    <li>真实现金流 & 抗通胀的长期底仓</li>
+    <li>与股债低相关性，降低组合波动</li>
+    <li>管理人全球龙头，数据持续优秀</li>
+    <li>稳健客户配置比例建议 5–10%</li>
+  </ul>
+</div>
+
+<!-- 页17：客户沟通话术 -->
+<div class="slide">
+  <h2>客户沟通话术示例</h2>
+  <blockquote>
+  “这类基金底层投资的，是正在为城市供电、传输、运转的关键设施。  
+  每一度电、每一次数据吞吐，都是现金流。  
+  派息稳定、抗通胀、与市场低相关，真正能穿越周期。”  
+  </blockquote>
+</div>
+
+<!-- 页18：附录与致谢 -->
+<div class="slide">
+  <h2>附录与常见问题</h2>
+  <ul>
+    <li><strong>Q：</strong>产品安全吗？<br> <strong>A：</strong>多数资产受政府监管或长期合同保障收入。</li>
+    <li><strong>Q：</strong>流动性？<br>季度赎回，适合中长期配置。</li>
+    <li><strong>Q：</strong>收益来源？<br>来自运营现金流及通胀系数调整。</li>
+  </ul>
+  <h3>谢谢聆听 · 私募基建 | 稳健配置 | 全球视野</h3>
+</div>
+
+<!-- 页脚提示 -->
+<div class="footer">方向键 ← / → 翻页 | 点击页面切换</div>
+
+<!-- 📍 页码缩略导航条 -->
+<div id="thumbnailNav">
+  <div id="navControls">
+    <div class="navArrow" id="navPrev">⟨</div>
+    <div id="pageIndicator">🔹 第 1 / 18 页</div>
+    <div class="navArrow" id="navNext">⟩</div>
+  </div>
+  <div id="thumbContainer">
+    <div class="thumb" data-slide="0">封面</div>
+    <div class="thumb" data-slide="1">宏观</div>
+    <div class="thumb" data-slide="2">逻辑</div>
+    <div class="thumb" data-slide="3">降息</div>
+    <div class="thumb" data-slide="4">价值①</div>
+    <div class="thumb" data-slide="5">价值②</div>
+    <div class="thumb" data-slide="6">现金流</div>
+    <div class="thumb" data-slide="7">博枫</div>
+    <div class="thumb" data-slide="8">KKR</div>
+    <div class="thumb" data-slide="9">对比</div>
+    <div class="thumb" data-slide="10">风险</div>
+    <div class="thumb" data-slide="11">案例</div>
+    <div class="thumb" data-slide="12">客户</div>
+    <div class="thumb" data-slide="13">赎回</div>
+    <div class="thumb" data-slide="14">定位</div>
+    <div class="thumb" data-slide="15">总结</div>
+    <div class="thumb" data-slide="16">话术</div>
+    <div class="thumb" data-slide="17">附录</div>
+  </div>
+</div>
+
+
+<!-- ======== 🔁 页面切换脚本 ======== -->
+<script>
+let current = 0;
+const slides = document.querySelectorAll(".slide");
+const thumbs = document.querySelectorAll(".thumb");
+const total = slides.length;
+const indicator = document.getElementById("pageIndicator");
+const thumbContainer = document.getElementById("thumbContainer");
+const prevBtn = document.getElementById("navPrev");
+const nextBtn = document.getElementById("navNext");
+
+/* ===== 页面翻页基础 ===== */
+function showSlide(index){
+  if(index < 0) index = total - 1;
+  if(index >= total) index = 0;
+
+  slides.forEach((s,i)=>s.classList.toggle("active",i===index));
+  thumbs.forEach((t,i)=>t.classList.toggle("active",i===index));
+  current = index;
+
+  indicator.textContent = `🔹 第 ${current+1} / ${total} 页`;
+  centerActiveThumb();
+  update3DEffect();
+}
+
+function centerActiveThumb(){
+  const active = thumbs[current];
+  if(!active) return;
+  const cRect = thumbContainer.getBoundingClientRect();
+  const iRect = active.getBoundingClientRect();
+  const offset = iRect.left - cRect.left - cRect.width/2 + iRect.width/2;
+  thumbContainer.scrollBy({left:offset,behavior:'smooth'});
+}
+
+function nextSlide(){ showSlide(current+1); }
+function prevSlide(){ showSlide(current-1); }
+
+/* ===== 半屏透明翻页按钮（避免导航条冲突） ===== */
+const overlayNext = document.createElement('div');
+const overlayPrev = document.createElement('div');
+Object.assign(overlayNext.style,{
+  position:'fixed',
+  top:0,
+  right:0,
+  width:'50%',
+  height:'calc(100vh - 70px)',
+  zIndex:5,
+  cursor:'pointer',
+  '-webkit-tap-highlight-color':'transparent'
+});
+Object.assign(overlayPrev.style,{
+  position:'fixed',
+  top:0,
+  left:0,
+  width:'50%',
+  height:'calc(100vh - 70px)',
+  zIndex:5,
+  cursor:'pointer',
+  '-webkit-tap-highlight-color':'transparent'
+});
+overlayNext.addEventListener('click',nextSlide);
+overlayPrev.addEventListener('click',prevSlide);
+document.body.appendChild(overlayNext);
+document.body.appendChild(overlayPrev);
+
+/* ===== 导航条点击跳页（不拦截滑动） ===== */
+thumbs.forEach(t=>{
+  t.addEventListener('click',e=>{
+    e.stopPropagation();
+    const n = parseInt(t.dataset.slide);
+    showSlide(n);
+  });
+});
+
+/* ===== 箭头按钮翻页 ===== */
+prevBtn.addEventListener("click",e=>{
+  e.stopPropagation();
+  prevSlide();
+});
+nextBtn.addEventListener("click",e=>{
+  e.stopPropagation();
+  nextSlide();
+});
+
+/* ===== 键盘翻页 ===== */
+document.addEventListener("keydown",e=>{
+  if(e.key==="ArrowRight") nextSlide();
+  if(e.key==="ArrowLeft")  prevSlide();
+});
+
+/* ===== 3D缩放动态刷新 ===== */
+thumbContainer.addEventListener('scroll',()=>{
+  requestAnimationFrame(update3DEffect);
+});
+window.addEventListener('resize',update3DEffect);
+
+function update3DEffect(){
+  const cRect = thumbContainer.getBoundingClientRect();
+  const center = cRect.left + cRect.width/2;
+  thumbs.forEach(thumb=>{
+    const r = thumb.getBoundingClientRect();
+    const mid = r.left + r.width/2;
+    const dist = mid - center;
+    const ratio = Math.min(Math.abs(dist)/(cRect.width/2),1);
+    const scale = 1.1 - ratio * 0.3;
+    const twist = dist / 20;
+    const opacity = 1 - ratio * 0.4;
+    thumb.style.transform =
+      `translateZ(${(1-ratio)*20}px) rotateY(${twist}deg) scale(${scale})`;
+    thumb.style.opacity = opacity.toFixed(2);
+  });
+}
+
+/* ===== 移动端触摸优化 ===== */
+let touchStartX = 0;
+let touchStartY = 0;
+let isScrolling = false;
+
+thumbContainer.addEventListener('touchstart', (e) => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+  isScrolling = false;
+}, { passive: true });
+
+thumbContainer.addEventListener('touchmove', (e) => {
+  if (!touchStartX || !touchStartY) return;
+  
+  const touchEndX = e.touches[0].clientX;
+  const touchEndY = e.touches[0].clientY;
+  
+  const diffX = touchStartX - touchEndX;
+  const diffY = touchStartY - touchEndY;
+  
+  if (Math.abs(diffX) > Math.abs(diffY)) {
+    isScrolling = true;
+    e.stopPropagation();
+  }
+}, { passive: true });
+
+thumbContainer.addEventListener('touchend', (e) => {
+  if (!isScrolling) {
+    const target = e.target;
+    if (target.classList.contains('thumb')) {
+      const n = parseInt(target.dataset.slide);
+      showSlide(n);
+    }
+  }
+  touchStartX = 0;
+  touchStartY = 0;
+  isScrolling = false;
+}, { passive: true });
+
+/* ===== 粒子生成 - 修复版 ===== */
+function createParticles() {
+  const container = document.getElementById('particles');
+  if (!container) {
+    console.log('粒子容器未找到');
+    return;
+  }
+  console.log('开始生成粒子...');
+  for (let i = 0; i < 50; i++) {
+    const particle = document.createElement('div');
+    particle.className = 'particle';
+    particle.style.left = Math.random() * 100 + '%';
+    particle.style.animationDelay = Math.random() * 6 + 's';
+    particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+    container.appendChild(particle);
+  }
+  console.log('粒子生成完成');
+}
+
+/* ===== 初始化 ===== */
+showSlide(current);
+createParticles();
+</script>
+
+
+
+
+</body>
+</html>
